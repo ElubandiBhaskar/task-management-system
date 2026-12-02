@@ -1,0 +1,72 @@
+{% extends "web/base.html" %}
+{% load static %}
+{% block title %}Tasks · Task Manager{% endblock %}
+{% block content %}
+<div class="page" id="tasks-page">
+  <div class="page-header">
+    <h1>Tasks</h1>
+    <button type="button" class="btn btn-primary" id="new-task">+ New task</button>
+  </div>
+
+  <form class="toolbar" id="filters" role="search" onsubmit="return false">
+    <input type="search" id="search" placeholder="Search tasks…" aria-label="Search tasks">
+    <select id="status-filter" aria-label="Filter by status"><option value="">All statuses</option></select>
+    <select id="priority-filter" aria-label="Filter by priority"><option value="">Any priority</option></select>
+    <select id="ordering" aria-label="Sort by">
+      <option value="-created_at">Newest first</option>
+      <option value="due_date">Due date: soonest</option>
+      <option value="-priority">Priority: high to low</option>
+      <option value="title">Title A–Z</option>
+    </select>
+    <label class="check"><input type="checkbox" id="overdue-filter"> Overdue only</label>
+    <label class="check"><input type="checkbox" id="hide-done"> Hide completed</label>
+    <button type="button" class="btn btn-ghost" id="clear-filters" hidden>Clear filters</button>
+  </form>
+
+  <div class="alert alert-error" id="action-error" role="alert" hidden></div>
+  <div class="alert alert-error" id="list-error" role="alert" hidden>
+    <span data-message></span> <button type="button" class="link-btn" id="list-retry">Try again</button>
+  </div>
+
+  <div class="page-loading" id="list-loading">Loading…</div>
+  <div class="empty-state" id="list-empty" hidden></div>
+  <div class="card table-card" id="list-card" hidden>
+    <ul class="task-list" id="task-list"></ul>
+    <div class="pagination" id="pagination" hidden></div>
+  </div>
+</div>
+
+<dialog class="modal" id="task-dialog" aria-labelledby="task-title">
+  <div class="modal-header">
+    <h2 id="task-title">New task</h2>
+    <button type="button" class="icon-btn" data-close aria-label="Close">×</button>
+  </div>
+  <div class="alert alert-error" data-form-alert role="alert" hidden></div>
+  <form id="task-form" class="form" novalidate>
+    {% include "web/_field.html" with name="title" label="Title *" maxlength="200" %}
+    <div class="field" data-field="description">
+      <label for="f-description">Description</label>
+      <textarea id="f-description" name="description" rows="3"></textarea>
+      <span class="error-text small" data-error-for="description" hidden></span>
+    </div>
+    <div class="row-3">
+      <div class="field" data-field="status">
+        <label for="f-status">Status</label>
+        <select id="f-status" name="status"></select>
+        <span class="error-text small" data-error-for="status" hidden></span>
+      </div>
+      <div class="field" data-field="priority">
+        <label for="f-priority">Priority</label>
+        <select id="f-priority" name="priority"></select>
+        <span class="error-text small" data-error-for="priority" hidden></span>
+      </div>
+      {% include "web/_field.html" with name="due_date" label="Due date" type="date" %}
+    </div>
+    <div class="form-actions">
+      <button type="button" class="btn btn-ghost" data-close>Cancel</button>
+      <button type="submit" class="btn btn-primary">Save task</button>
+    </div>
+  </form>
+</dialog>
+{% endblock %}
+{% block scripts %}<script type="module" src="{% static 'js/pages/tasks.js' %}"></script>{% endblock %}

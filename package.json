@@ -1,0 +1,9 @@
+{
+  "name": "task-management-system",
+  "private": true,
+  "type": "module",
+  "description": "Only here so Node runs the front-end unit tests; the app itself has no npm dependencies.",
+  "scripts": {
+    "test": "node --test \"jstests/*.test.js\""
+  }
+}

@@ -1,0 +1,45 @@
+{% extends "web/base.html" %}
+{% load static %}
+{% block title %}Dashboard · Task Manager{% endblock %}
+{% block content %}
+<div class="page" id="dashboard">
+  <div class="page-header">
+    <h1>Dashboard</h1>
+    <a href="/tasks/?new=1" class="btn btn-primary">+ New task</a>
+  </div>
+  <div class="alert alert-error" id="dash-error" role="alert" hidden>
+    <span data-message></span> <button type="button" class="link-btn" id="dash-retry">Try again</button>
+  </div>
+  <div class="page-loading" id="dash-loading">Loading…</div>
+  <div class="empty-state" id="dash-empty" hidden>
+    <h2>No tasks yet</h2>
+    <p class="muted">Add your first task and this page will start filling up.</p>
+    <a href="/tasks/?new=1" class="btn btn-primary">Add a task</a>
+  </div>
+  <div class="page" id="dash-content" hidden>
+    <div class="stat-grid" id="dash-stats"></div>
+    <div class="grid-2">
+      <section class="card">
+        <h2>By status</h2>
+        <ul class="bars" id="dash-status"></ul>
+        <div class="progress" id="dash-progress" role="img"><div class="progress-fill" id="dash-progress-fill"></div></div>
+        <p class="muted small" id="dash-progress-text"></p>
+      </section>
+      <section class="card">
+        <h2>Open tasks by priority</h2>
+        <ul class="bars" id="dash-priority"></ul>
+        <div class="deadline-row">
+          <span><strong id="dash-today">0</strong> due today</span>
+          <span><strong id="dash-week">0</strong> in the next 7 days</span>
+        </div>
+      </section>
+    </div>
+    <section class="card">
+      <h2>Coming up</h2>
+      <p class="muted" id="dash-no-upcoming" hidden>No open tasks with a due date.</p>
+      <ul class="list" id="dash-upcoming"></ul>
+    </section>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}<script type="module" src="{% static 'js/pages/dashboard.js' %}"></script>{% endblock %}
